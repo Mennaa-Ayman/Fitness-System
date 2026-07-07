@@ -1,0 +1,32 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: gymflow-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "GymFlow@1234"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'GymFlow@1234' -Q 'SELECT 1' -C > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: gymflow-db-init
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    volumes:
+      - ./Database:/scripts:ro
+    command: >
+      /bin/sh -c "/opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P 'GymFlow@1234' -C -i /scripts/FitnessCenterSchema.sql && /opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P 'GymFlow@1234' -C -i /scripts/InsertRows.sql && echo 'Database initialized successfully'"
+    restart: "no"
+
+volumes:
+  sqlserver_data:
