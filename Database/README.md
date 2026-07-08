@@ -33,7 +33,7 @@ After the containers start, the database is available at:
 - Server: localhost,1433
 - Database: FitnessCenterDB
 - Login: sa
-- Password: GymFlow@1234
+- Password: use the value from your local Docker configuration
 
 ## Manual Initialization
 If you prefer to create the database manually, run the files in this order inside SQL Server Management Studio or `sqlcmd`:

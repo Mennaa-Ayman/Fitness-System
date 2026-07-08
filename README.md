@@ -38,7 +38,7 @@ docker compose up -d
 	- Server: localhost,1433
 	- Database: FitnessCenterDB
 	- User: sa
-	- Password: GymFlow@1234
+	- Password: use the value from your local Docker configuration
 
 ## Running the WinForms App
 The app uses the connection string from `src/FitnessCenterApp/DatabaseConnection.cs` unless you override it with the `FITNESS_DB_CONNECTION_STRING` environment variable.
@@ -47,7 +47,7 @@ The app uses the connection string from `src/FitnessCenterApp/DatabaseConnection
 Set the connection string before launching the app:
 
 ```powershell
-$env:FITNESS_DB_CONNECTION_STRING = "Server=localhost,1433;Database=FitnessCenterDB;User ID=sa;Password=GymFlow@1234;TrustServerCertificate=True;Encrypt=False"
+$env:FITNESS_DB_CONNECTION_STRING = "Server=localhost,1433;Database=FitnessCenterDB;User ID=sa;Password=<your-local-password>;TrustServerCertificate=True;Encrypt=False"
 dotnet run --project src/FitnessCenterApp/WinFormsApp.csproj
 ```
 
